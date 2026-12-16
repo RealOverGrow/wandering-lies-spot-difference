@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Every wrong click moves a difference: a spot-the-difference game where guessing makes the puzzle wander. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every wrong click moves a difference — 12 places, 24 props, 6 lies, 2,073,600 seeded puzzles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <h1>Every wrong click moves a difference</h1>
+    <p id="tagline">12 painted places · 24 prop kinds · 6 kinds of lie · 2,073,600 seeded puzzles. Guess, and one unfound lie wanders to a new prop.</p>
+  </div>
+  <div id="hud" aria-label="Game status">
+    <div class="stat"><span class="k">Place</span><span class="v" id="hPlace">—</span></div>
+    <div class="stat"><span class="k">Found</span><span class="v" id="hFound">0/7</span></div>
+    <div class="stat"><span class="k">Left</span><span class="v" id="hLeft">7</span></div>
+    <div class="stat"><span class="k">Time</span><span class="v" id="hTime">2:30</span></div>
+    <div class="stat"><span class="k">Score</span><span class="v" id="hScore">0</span></div>
+    <div class="stat"><span class="k">Streak</span><span class="v" id="hStreak">×1</span></div>
+    <div class="stat"><span class="k">Wanders</span><span class="v" id="hWander">0</span></div>
+  </div>
+</header>
+<main>
+  <section id="stage">
+    <figure class="panel">
+      <figcaption><span class="dot a"></span> THE PLACE AS IT WAS</figcaption>
+      <canvas id="cvA" width="640" height="520" tabindex="0" aria-label="Original scene. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="spine" aria-hidden="true"><span>VS</span></div>
+    <figure class="panel">
+      <figcaption><span class="dot b"></span> THE PLACE AFTER THE LIES</figcaption>
+      <canvas id="cvB" width="640" height="520" tabindex="0" aria-label="Altered scene. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+  </section>
+  <section id="under">
+    <div id="pips" aria-label="Differences found"></div>
+    <p id="msg" role="status">Find all 7 differences. Click either picture — but a wrong click moves one unfound lie.</p>
+    <div id="controls">
+      <button id="btnHint" type="button">Hint (H) · <span id="hintN">3</span> left</button>
+      <button id="btnNew" type="button">New puzzle (N)</button>
+      <button id="btnSound" type="button" aria-pressed="true">Sound on</button>
+      <label id="seedBox">Seed <input id="seedIn" size="7" inputmode="numeric" aria-label="Puzzle seed"> <button id="btnSeed" type="button">Play seed</button></label>
+    </div>
+    <p id="howto">Lies can <b>vanish</b>, <b>change colour</b>, <b>grow or shrink</b>, <b>flip</b>, <b>swap pattern</b>, or <b>slide sideways</b>.
+    Keyboard: arrows move the reticle, Tab switches picture, Enter marks, H hints. Finish a place to travel to the next of 12; progress is saved on this device.</p>
+    <div id="places" aria-label="Places visited"></div>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
